@@ -228,15 +228,19 @@ button { cursor: pointer; }
   display: flex; align-items: center; justify-content: center;
   padding: 24px 16px;
 }
+/* O celular cresce junto com o conteúdo: aparece inteiro, sem rolagem interna.
+   Se for mais alto que a janela, quem rola é a página. */
 .aparelho {
   position: relative;
   width: 100%; max-width: 390px;
-  height: min(844px, calc(100vh - 48px));
+  min-height: min(844px, calc(100vh - 48px));
+  display: flex; flex-direction: column;
   border: 12px solid var(--cor-moldura);
   border-radius: 48px;
   background: var(--cor-fundo);
   box-shadow: 0 0 0 1px var(--cor-borda), 0 30px 80px var(--cor-sombra);
   overflow: hidden;
+  overflow: clip; /* recorta os cantos sem impedir o menu inferior "grudado" */
 }
 /* "Câmera" da moldura */
 .aparelho::before {
@@ -245,10 +249,8 @@ button { cursor: pointer; }
   width: 96px; height: 24px; border-radius: 999px; background: var(--cor-moldura);
 }
 .aparelho-tela {
-  position: relative; height: 100%;
-  overflow-y: auto; overflow-x: hidden;
+  position: relative; flex: 1;
   display: flex; flex-direction: column;
-  scrollbar-width: thin; scrollbar-color: var(--cor-borda) transparent;
 }
 .conteudo-aluno {
   position: relative; z-index: 1; flex: 1;
@@ -261,10 +263,10 @@ button { cursor: pointer; }
   .tela-aluno { padding: 0; align-items: stretch; }
   .aparelho {
     max-width: none; height: auto; min-height: 100vh;
-    border: 0; border-radius: 0; box-shadow: none; overflow: visible;
+    border: 0; border-radius: 0; box-shadow: none; overflow: visible; overflow: clip;
   }
   .aparelho::before { display: none; }
-  .aparelho-tela { height: auto; min-height: 100vh; overflow: visible; }
+  .aparelho-tela { min-height: 100vh; }
   .conteudo-aluno { padding-top: 20px; }
 }
 
