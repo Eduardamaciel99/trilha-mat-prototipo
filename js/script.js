@@ -64,6 +64,7 @@
     document.body.setAttribute('data-tela', nome);
     atualizarMenuTelas(nome);
     aoEntrarNaTela(nome);
+    ajustarCelular();
 
     // Leva o foco ao título da nova tela (ajuda teclado e leitor de tela)
     if (moverFoco) {
@@ -140,6 +141,7 @@
       preferencias[chave] = !preferencias[chave];
       aplicarPreferencias(preferencias);
       salvarPreferencias(preferencias);
+      ajustarCelular();
     });
   });
 
@@ -247,7 +249,7 @@
     botaoDica.setAttribute('aria-expanded', mostrar ? 'true' : 'false');
     $('.botao-dica-texto', botaoDica).textContent = mostrar ? 'Esconder a dica' : 'Pedir uma dica';
   }
-  botaoDica.addEventListener('click', function () { alternarDica(); });
+  botaoDica.addEventListener('click', function () { alternarDica(); ajustarCelular(); });
 
   // T5 · Vídeo é apenas visual no protótipo
   $('#botao-video').addEventListener('click', function () {
@@ -473,6 +475,34 @@
   document.addEventListener('click', function (evento) {
     if (!menuTelas.hidden && !evento.target.closest('.atalho-telas')) { fecharMenuTelas(false); }
     if (!painelAcess.hidden && !evento.target.closest('.barra-acessibilidade')) { fecharPainelAcessibilidade(false); }
+  });
+
+  /* ==========================================================
+     9. Celular cabe inteiro na janela (computador)
+     Reduz a escala do aparelho para caber na altura da janela,
+     sem precisar diminuir o zoom do navegador.
+     ========================================================== */
+  var ESCALA_MINIMA = 0.6;   // abaixo disso o texto ficaria pequeno demais: a página rola
+  var MARGEM_VERTICAL = 48;  // espaço acima e abaixo do celular (soma do padding de .tela-aluno)
+
+  function ajustarCelular() {
+    if (!telaAtual) { return; }
+    var aparelho = $('#tela-' + telaAtual + ' .aparelho');
+    $$('.aparelho').forEach(function (el) { if (el !== aparelho) { el.style.zoom = ''; } });
+    if (!aparelho) { return; }
+    aparelho.style.zoom = '';
+    // No celular de verdade (tela estreita) não há moldura nem escala
+    if (window.matchMedia('(max-width: 599px)').matches) { return; }
+    var alturaNatural = aparelho.offsetHeight;
+    var disponivel = window.innerHeight - MARGEM_VERTICAL;
+    var escala = Math.min(1, Math.max(ESCALA_MINIMA, disponivel / alturaNatural));
+    if (escala < 1) { aparelho.style.zoom = escala.toFixed(3); }
+  }
+
+  var temporizadorRedimensionar = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(temporizadorRedimensionar);
+    temporizadorRedimensionar = setTimeout(ajustarCelular, 100);
   });
 
   /* ---------- Início ---------- */
