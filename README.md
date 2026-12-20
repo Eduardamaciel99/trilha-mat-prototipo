@@ -6,11 +6,11 @@ O **Trilha Mat** é um software educacional de Matemática para alunos do 6º ao
 
 ## Ver protótipo online
 
-**[Ver protótipo online](https://USUARIO.github.io/trilha-mat-prototipo/)**
+**[Ver protótipo online](https://eduardamaciel99.github.io/trilha-mat-prototipo/)**
 
-> Depois de publicar, troque `USUARIO` no link acima pelo seu usuário do GitHub.
+> O link funciona depois que o GitHub Pages for ativado (veja o passo a passo abaixo).
 
-Cada tela tem um endereço próprio. Exemplo: `https://USUARIO.github.io/trilha-mat-prototipo/#painel` abre direto o painel do professor. No canto inferior direito, o botão **Telas** permite pular para qualquer tela.
+Cada tela tem um endereço próprio. Exemplo: `https://eduardamaciel99.github.io/trilha-mat-prototipo/#painel` abre direto o painel do professor. No canto inferior direito, o botão **Telas** permite pular para qualquer tela.
 
 ## Telas
 
@@ -39,15 +39,15 @@ Baixe ou clone a pasta e dê **duplo clique no arquivo `index.html`**. Não prec
 ## Como publicar no GitHub Pages
 
 1. No GitHub, crie um repositório **público** chamado `trilha-mat-prototipo` (sem README, sem .gitignore e sem licença, pois eles já existem aqui).
-2. Dentro desta pasta, rode (trocando `USUARIO` pelo seu usuário):
+2. Dentro desta pasta, rode:
 
    ```bash
-   git remote add origin https://github.com/USUARIO/trilha-mat-prototipo.git
+   git remote add origin https://github.com/Eduardamaciel99/trilha-mat-prototipo.git
    git push -u origin main
    ```
 
 3. No repositório, abra **Settings > Pages**. Em **Build and deployment**, escolha **Source: Deploy from a branch**, depois **Branch: main** e a pasta **/ (root)**, e clique em **Save**.
-4. Em um ou dois minutos o site fica disponível em `https://USUARIO.github.io/trilha-mat-prototipo/`.
+4. Em um ou dois minutos o site fica disponível em `https://eduardamaciel99.github.io/trilha-mat-prototipo/`.
 
 ## Tecnologias
 
