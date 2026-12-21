@@ -83,7 +83,8 @@
   /* Ações executadas sempre que uma tela aparece */
   function aoEntrarNaTela(nome) {
     if (nome === 'questao') {
-      // Questão começa sempre com a dica fechada
+      // Questão começa sempre sem resposta marcada e com a dica fechada
+      $$('#form-questao input[type="radio"]').forEach(function (opcao) { opcao.checked = false; });
       alternarDica(false);
     }
     if (nome === 'concluida') {
@@ -226,18 +227,37 @@
     }, 1000);
   });
 
-  // T3 · Menu inferior "Trilha": rola até "Sua trilha"
-  $('#ir-trilha').addEventListener('click', function () {
-    var titulo = $('#titulo-trilha');
-    titulo.scrollIntoView({ behavior: semAnimacao() ? 'auto' : 'smooth', block: 'start' });
-    titulo.focus({ preventScroll: true });
+  // T3 · Rola a tela até um elemento e leva o foco para ele
+  function rolarAte(alvo, foco) {
+    alvo.scrollIntoView({ behavior: semAnimacao() ? 'auto' : 'smooth', block: 'start' });
+    (foco || alvo).focus({ preventScroll: true });
+  }
+
+  // T3 · "Sua trilha" (acesso rápido) e "Trilha" (menu inferior)
+  $$('.ir-trilha').forEach(function (botao) {
+    botao.addEventListener('click', function () { rolarAte($('#titulo-trilha')); });
   });
 
-  // T4 · Alternativas: certa vai para "Missão concluída", errada para o feedback
-  $$('#tela-questao .opcao-botao').forEach(function (botao) {
-    botao.addEventListener('click', function () {
-      location.hash = botao.getAttribute('data-resposta') === 'certa' ? '#concluida' : '#feedback';
-    });
+  // T3 · "Sem internet": mostra o cartão das missões offline
+  $('#ir-offline').addEventListener('click', function () {
+    rolarAte($('#cartao-offline'), botaoBaixar);
+  });
+
+  // T3 · Sino de lembretes (simulado)
+  $('#botao-lembretes').addEventListener('click', function () {
+    mostrarAviso('Lembrete do Prof. Ricardo: a missão Frações equivalentes vence na sexta-feira.', 4200);
+  });
+
+  // T4 · "Confirmar": certa vai para "Missão concluída", errada para o feedback
+  $('#form-questao').addEventListener('submit', function (evento) {
+    evento.preventDefault();
+    var marcada = $('input[name="questao"]:checked', this);
+    if (!marcada) {
+      mostrarAviso('Escolha uma alternativa antes de confirmar.');
+      $('input[name="questao"]', this).focus();
+      return;
+    }
+    location.hash = marcada.getAttribute('data-resposta') === 'certa' ? '#concluida' : '#feedback';
   });
 
   // T4 · Mostrar e esconder a dica

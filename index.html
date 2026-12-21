@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Protótipo navegável do Trilha Mat, software educacional de Matemática para alunos do 6º ao 9º ano. Projeto acadêmico com dados fictícios.">
-  <meta name="theme-color" content="#0D0D0D">
+  <meta name="theme-color" content="#F7BFD5">
   <!-- Open Graph: aparência do link quando compartilhado -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Trilha Mat · Protótipo">
@@ -17,10 +17,11 @@
 <body>
 
 <!-- =========================================================
-     Biblioteca de ícones e decorações (SVG reutilizável via <use>)
+     Biblioteca de ícones, mascotes e decorações (SVG reutilizável via <use>)
      ========================================================= -->
 <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
   <defs>
+    <!-- Ícones de traço (cor = currentColor) -->
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-fogo" viewBox="0 0 24 24"><path d="M12 3c.6 3.2 4.8 5.2 4.8 9.6A4.8 4.8 0 0 1 7.2 13c0-2 .9-3.4 2.2-4.4.1 1.8.9 2.9 2 3.3-.3-3 .1-5.8.6-8.9z"/></symbol>
     <symbol id="i-estrela" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></symbol>
@@ -45,30 +46,155 @@
     <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
     <symbol id="i-check-circulo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16.2 9.5"/></symbol>
     <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-voltar" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
     <symbol id="i-usuarios" viewBox="0 0 24 24"><path d="M16 20v-1.5a4 4 0 0 0-4-4H6.5a4 4 0 0 0-4 4V20M9.2 10.5a3.8 3.8 0 1 0 0-7.6 3.8 3.8 0 0 0 0 7.6zM21.5 20v-1.5a4 4 0 0 0-3-3.8M15.8 2.9a3.8 3.8 0 0 1 0 7.4"/></symbol>
-    <symbol id="i-calendario" viewBox="0 0 24 24"><path d="M4 5.5h16V20H4zM4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
     <symbol id="i-cadeado" viewBox="0 0 24 24"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></symbol>
-    <symbol id="i-legenda" viewBox="0 0 24 24"><path d="M3.5 5.5h17v13h-17zM7 14.5h4M13 14.5h4M7 11h10"/></symbol>
-    <symbol id="i-filtro" viewBox="0 0 24 24"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/></symbol>
+    <symbol id="i-sino" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-trofeu" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5v1.5A3.5 3.5 0 0 0 8 11M16 6h3.5v1.5A3.5 3.5 0 0 1 16 11M12 13v4M9.5 17h5v3h-5z"/></symbol>
+    <symbol id="i-livro" viewBox="0 0 24 24"><path d="M4 5.5A2 2 0 0 1 6 4h5v15H6a2 2 0 0 0-2 1.5zM20 5.5A2 2 0 0 0 18 4h-5v15h5a2 2 0 0 1 2 1.5z"/></symbol>
+    <symbol id="i-revisar" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/></symbol>
+    <!-- Ícone cheio: pata (avatar do aluno e marca) -->
+    <symbol id="i-pata" viewBox="0 0 24 24"><ellipse cx="5.6" cy="10.4" rx="2" ry="2.6"/><ellipse cx="9.4" cy="6" rx="2" ry="2.6"/><ellipse cx="14.6" cy="6" rx="2" ry="2.6"/><ellipse cx="18.4" cy="10.4" rx="2" ry="2.6"/><path d="M12 11c-3 0-6.2 4-6.2 6.6 0 2 1.6 3 3.2 3 1.3 0 1.9-.6 3-.6s1.7.6 3 .6c1.6 0 3.2-1 3.2-3 0-2.6-3.2-6.6-6.2-6.6z"/></symbol>
 
-    <!-- Decoração: rede de linhas finas e pontos (constelação) -->
-    <symbol id="deco-constelacao" viewBox="0 0 220 220">
-      <g fill="none" stroke-width="1">
-        <path d="M20 40L78 22L130 60L196 34M78 22L92 96L130 60M92 96L40 128L20 40M92 96L160 120L196 34M160 120L150 190L92 96M40 128L74 196L150 190"/>
+    <!-- ===== Mascotes (desenhos originais do projeto) ===== -->
+    <!-- Gatinha "Pi": corpo, orelhas, cabeça e focinho (os olhos ficam em símbolos separados) -->
+    <symbol id="m-gato" viewBox="0 0 140 140">
+      <path d="M104 126c18 2 26-12 20-26" fill="none" stroke="#2B1B22" stroke-width="12" stroke-linecap="round"/>
+      <path d="M104 126c18 2 26-12 20-26" fill="none" stroke="#FFF4F7" stroke-width="6" stroke-linecap="round"/>
+      <g stroke="#2B1B22" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M36 139c-5-30 7-50 34-50s39 20 34 50z" fill="#FFF4F7"/>
+        <path d="M30 54L33 14l31 22z" fill="#FFF4F7"/>
+        <path d="M110 54l-3-40-31 22z" fill="#FFF4F7"/>
       </g>
-      <g class="deco-pontos">
-        <circle cx="20" cy="40" r="3"/><circle cx="78" cy="22" r="2.5"/><circle cx="130" cy="60" r="3.5"/>
-        <circle cx="196" cy="34" r="2.5"/><circle cx="92" cy="96" r="4"/><circle cx="40" cy="128" r="2.5"/>
-        <circle cx="160" cy="120" r="3"/><circle cx="150" cy="190" r="2.5"/><circle cx="74" cy="196" r="3"/>
+      <path d="M37 40l1.5-17 14 10z" fill="#F7A8C4"/>
+      <path d="M103 40l-1.5-17-14 10z" fill="#F7A8C4"/>
+      <ellipse cx="70" cy="62" rx="45" ry="37" fill="#FFF4F7" stroke="#2B1B22" stroke-width="3.5"/>
+      <path d="M62 29v8M70 27v10M78 29v8" stroke="#F7A8C4" stroke-width="3.5" stroke-linecap="round"/>
+      <ellipse cx="43" cy="75" rx="7" ry="4" fill="#F48FB8" opacity=".8"/>
+      <ellipse cx="97" cy="75" rx="7" ry="4" fill="#F48FB8" opacity=".8"/>
+      <path d="M66.5 70h7L70 74z" fill="#F48FB8" stroke="#2B1B22" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M63.5 77q3.2 4 6.5 0q3.3 4 6.5 0" fill="none" stroke="#2B1B22" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M20 66l13 2.5M20 77l13-2.5M120 66l-13 2.5M120 77l-13-2.5" stroke="#2B1B22" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="olhos-gato" viewBox="0 0 140 140">
+      <circle cx="53" cy="62" r="6.5" fill="#2B1B22"/><circle cx="87" cy="62" r="6.5" fill="#2B1B22"/>
+      <circle cx="55.5" cy="59.5" r="2.2" fill="#FFFFFF"/><circle cx="89.5" cy="59.5" r="2.2" fill="#FFFFFF"/>
+    </symbol>
+    <symbol id="olhos-gato-felizes" viewBox="0 0 140 140">
+      <path d="M46 64q7-9 14 0M80 64q7-9 14 0" fill="none" stroke="#2B1B22" stroke-width="3.8" stroke-linecap="round"/>
+    </symbol>
+    <!-- Acessório: livro aberto com o símbolo π -->
+    <symbol id="p-livro" viewBox="0 0 140 140">
+      <g stroke="#2B1B22" stroke-width="3" stroke-linejoin="round">
+        <path d="M70 104c-10-7-24-9-37-7v32c13-2 27 0 37 7z" fill="#F48FB8"/>
+        <path d="M70 104c10-7 24-9 37-7v32c-13-2-27 0-37 7z" fill="#F7B3CD"/>
+        <ellipse cx="33" cy="112" rx="8" ry="7" fill="#FFF4F7"/>
+        <ellipse cx="107" cy="112" rx="8" ry="7" fill="#FFF4F7"/>
+      </g>
+      <text x="89" y="125" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#FFFFFF">π</text>
+    </symbol>
+    <!-- Acessório: troféu -->
+    <symbol id="p-trofeu" viewBox="0 0 140 140">
+      <g stroke="#2B1B22" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M52 100h-9c0 11 5 16 12 16M88 100h9c0 11-5 16-12 16" fill="none"/>
+        <path d="M52 95h36v10c0 13-8 21-18 21s-18-8-18-21z" fill="#F6C453"/>
+        <path d="M65 126h10v6H65z" fill="#E0A93A"/>
+        <rect x="56" y="131" width="28" height="8" rx="2.5" fill="#F6C453"/>
+        <ellipse cx="45" cy="112" rx="8" ry="7" fill="#FFF4F7"/>
+        <ellipse cx="95" cy="112" rx="8" ry="7" fill="#FFF4F7"/>
+      </g>
+      <path d="M70 101l2.4 4.9 5.4.8-3.9 3.8.9 5.3-4.8-2.5-4.8 2.5.9-5.3-3.9-3.8 5.4-.8z" fill="#FFFFFF"/>
+    </symbol>
+
+    <!-- Pinguim (ajuda nas questões) -->
+    <symbol id="m-pinguim" viewBox="0 0 140 140">
+      <g stroke="#2B1B22" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M28 84q-16 14-8 32 12-4 16-20z" fill="#4A4157"/>
+        <path d="M112 84q16 14 8 32-12-4-16-20z" fill="#4A4157"/>
+        <ellipse cx="70" cy="80" rx="46" ry="54" fill="#4A4157"/>
+        <path d="M70 50c-7-11-31-10-33 9-2 17 11 31 33 31s35-14 33-31c-2-19-26-20-33-9z" fill="#FFF4F7"/>
+        <ellipse cx="70" cy="111" rx="27" ry="20" fill="#FFF4F7"/>
+        <ellipse cx="55" cy="134" rx="11" ry="5" fill="#F6A64B"/>
+        <ellipse cx="85" cy="134" rx="11" ry="5" fill="#F6A64B"/>
+        <path d="M63 74h14l-7 8z" fill="#F6A64B"/>
+      </g>
+      <path d="M66 27q4-9 10-4" fill="none" stroke="#2B1B22" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="57" cy="65" r="6" fill="#2B1B22"/><circle cx="83" cy="65" r="6" fill="#2B1B22"/>
+      <circle cx="59.3" cy="62.7" r="2" fill="#FFFFFF"/><circle cx="85.3" cy="62.7" r="2" fill="#FFFFFF"/>
+      <ellipse cx="47" cy="78" rx="6" ry="3.5" fill="#F48FB8" opacity=".85"/>
+      <ellipse cx="93" cy="78" rx="6" ry="3.5" fill="#F48FB8" opacity=".85"/>
+    </symbol>
+
+    <!-- Urso (acolhe no erro), abraçando um coração -->
+    <symbol id="m-urso" viewBox="0 0 140 140">
+      <g stroke="#2B1B22" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M34 139c-5-30 8-50 36-50s41 20 36 50z" fill="#9B6A4E"/>
+        <circle cx="36" cy="32" r="13" fill="#9B6A4E"/>
+        <circle cx="104" cy="32" r="13" fill="#9B6A4E"/>
+      </g>
+      <circle cx="36" cy="32" r="6" fill="#E3BFA4"/><circle cx="104" cy="32" r="6" fill="#E3BFA4"/>
+      <ellipse cx="70" cy="62" rx="44" ry="37" fill="#9B6A4E" stroke="#2B1B22" stroke-width="3.5"/>
+      <ellipse cx="70" cy="77" rx="17" ry="13" fill="#E3BFA4"/>
+      <ellipse cx="70" cy="71" rx="6" ry="4" fill="#2B1B22"/>
+      <path d="M70 75v4M63.5 80.5q6.5 5 13 0" fill="none" stroke="#2B1B22" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M46 61q7-7 14 0M80 61q7-7 14 0" fill="none" stroke="#2B1B22" stroke-width="3.6" stroke-linecap="round"/>
+      <ellipse cx="42" cy="74" rx="7" ry="4" fill="#F48FB8" opacity=".85"/>
+      <ellipse cx="98" cy="74" rx="7" ry="4" fill="#F48FB8" opacity=".85"/>
+      <g stroke="#2B1B22" stroke-width="3" stroke-linejoin="round">
+        <path d="M70 136c-17-10-27-18-27-29 0-7 5-12 11.5-12 6.5 0 10.5 4 15.5 9.5 5-5.5 9-9.5 15.5-9.5 6.5 0 11.5 5 11.5 12 0 11-10 19-27 29z" fill="#F48FB8"/>
+        <ellipse cx="44" cy="112" rx="8.5" ry="7.5" fill="#9B6A4E"/>
+        <ellipse cx="96" cy="112" rx="8.5" ry="7.5" fill="#9B6A4E"/>
       </g>
     </symbol>
-    <!-- Decoração: hexágonos vazados -->
-    <symbol id="deco-hex" viewBox="0 0 200 200">
-      <g fill="none" stroke-width="1.5">
-        <path d="M60 20l34.6 20v40L60 100 25.4 80V40z"/>
-        <path d="M130 60l26 15v30l-26 15-26-15V75z"/>
-        <path d="M95 120l34.6 20v40L95 200l-34.6-20v-40z"/>
-        <path d="M170 140l17.3 10v20L170 180l-17.3-10v-20z"/>
+
+    <!-- Capivara (assistente do professor), com uma florzinha -->
+    <symbol id="m-capivara" viewBox="0 0 140 140">
+      <g stroke="#2B1B22" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M24 139c-3-28 14-46 46-46s49 18 46 46z" fill="#B07850"/>
+        <ellipse cx="39" cy="33" rx="9.5" ry="8.5" fill="#9A6542"/>
+        <ellipse cx="101" cy="33" rx="9.5" ry="8.5" fill="#9A6542"/>
+        <rect x="22" y="28" width="96" height="74" rx="36" fill="#B07850"/>
+        <ellipse cx="52" cy="133" rx="10" ry="6" fill="#9A6542"/>
+        <ellipse cx="88" cy="133" rx="10" ry="6" fill="#9A6542"/>
+      </g>
+      <ellipse cx="70" cy="80" rx="30" ry="18" fill="#CF9A72"/>
+      <ellipse cx="62" cy="73" rx="3" ry="2.2" fill="#2B1B22"/><ellipse cx="78" cy="73" rx="3" ry="2.2" fill="#2B1B22"/>
+      <path d="M64 86q6 5 12 0" fill="none" stroke="#2B1B22" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="48" cy="53" r="5" fill="#2B1B22"/><circle cx="92" cy="53" r="5" fill="#2B1B22"/>
+      <circle cx="49.8" cy="51.2" r="1.7" fill="#FFFFFF"/><circle cx="93.8" cy="51.2" r="1.7" fill="#FFFFFF"/>
+      <ellipse cx="33" cy="70" rx="6" ry="3.5" fill="#F48FB8" opacity=".85"/>
+      <ellipse cx="107" cy="70" rx="6" ry="3.5" fill="#F48FB8" opacity=".85"/>
+      <path d="M64 31q3-9 7-1 3-8 7 1" fill="none" stroke="#2B1B22" stroke-width="3" stroke-linecap="round"/>
+      <g stroke="#2B1B22" stroke-width="2">
+        <circle cx="104" cy="16" r="5.5" fill="#F7B3CD"/><circle cx="114" cy="21" r="5.5" fill="#F7B3CD"/>
+        <circle cx="111" cy="32" r="5.5" fill="#F7B3CD"/><circle cx="99" cy="31" r="5.5" fill="#F7B3CD"/>
+        <circle cx="97" cy="21" r="5.5" fill="#F7B3CD"/><circle cx="105.5" cy="24" r="4.5" fill="#F6C453"/>
+      </g>
+    </symbol>
+
+    <!-- Decoração: rabiscos de matemática (cor = currentColor) -->
+    <symbol id="deco-mat" viewBox="0 0 390 844">
+      <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 104L64 40l18 68z"/><path d="M70 96h10v10"/>
+        <path d="M36 590l10-14 10 14 10-14 10 14"/>
+        <path d="M318 610c10-10 22 4 32-6"/>
+        <path d="M300 38l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>
+        <path d="M58 200l2 5 5 .7-3.6 3.5.9 5-4.3-2.3-4.4 2.3.9-5-3.6-3.5 5-.7z"/>
+        <path d="M352 452l2 5 5 .7-3.6 3.5.9 5-4.3-2.3-4.4 2.3.9-5-3.6-3.5 5-.7z"/>
+        <path d="M40 712l2 5 5 .7-3.6 3.5.9 5-4.3-2.3-4.4 2.3.9-5-3.6-3.5 5-.7z"/>
+        <path d="M30 392c-6-6-14-1-12 6 1 5 12 11 12 11s11-6 12-11c2-7-6-12-12-6z"/>
+        <path d="M356 716c-6-6-14-1-12 6 1 5 12 11 12 11s11-6 12-11c2-7-6-12-12-6z"/>
+        <circle cx="340" cy="250" r="14"/><path d="M326 250h28"/>
+      </g>
+      <g fill="currentColor" font-family="'Segoe Print', 'Comic Sans MS', 'Chalkboard SE', cursive" font-weight="700">
+        <text x="318" y="96" font-size="42">π</text>
+        <text x="236" y="160" font-size="20" transform="rotate(-8 280 152)">a²+b²=c²</text>
+        <text x="16" y="270" font-size="34">%</text>
+        <text x="330" y="352" font-size="26">√x</text>
+        <text x="20" y="500" font-size="32">÷</text>
+        <text x="338" y="560" font-size="24">x²</text>
+        <text x="318" y="800" font-size="22">3/4</text>
+        <text x="24" y="820" font-size="26">∞</text>
       </g>
     </symbol>
   </defs>
@@ -88,8 +214,7 @@
   <section class="tela tela-aluno" id="tela-login" data-tela="login" aria-labelledby="titulo-login" hidden>
     <div class="aparelho">
       <div class="aparelho-tela">
-        <svg class="deco deco-sup-dir" aria-hidden="true" focusable="false"><use href="#deco-constelacao"/></svg>
-        <svg class="deco deco-inf-esq deco-hexagonos" aria-hidden="true" focusable="false"><use href="#deco-hex"/></svg>
+        <svg class="deco deco-mat" viewBox="0 0 390 844" aria-hidden="true" focusable="false"><use href="#deco-mat"/></svg>
 
         <div class="conteudo-aluno conteudo-login">
           <div class="barra-acessibilidade">
@@ -112,21 +237,19 @@
                 <span class="chave" aria-hidden="true"></span>
               </button>
               <button type="button" class="opcao-acessibilidade" data-preferencia="foco" aria-pressed="false">
-                <span class="opcao-acessibilidade-texto"><strong>Modo foco</strong><span>Sem animações nem decorações</span></span>
+                <span class="opcao-acessibilidade-texto"><strong>Modo foco</strong><span>Sem animações, mascotes nem decorações</span></span>
                 <span class="chave" aria-hidden="true"></span>
               </button>
             </div>
           </div>
 
           <div class="marca">
-            <svg class="logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-              <path class="logo-trilha" d="M8 54c10 0 10-14 20-14s8-16 18-16"/>
-              <circle class="logo-ponto" cx="8" cy="54" r="3.5"/>
-              <circle class="logo-alvo" cx="49" cy="17" r="11"/>
-              <path class="logo-check" d="M43.5 17.5l4 4 7-8"/>
-            </svg>
-            <h1 id="titulo-login" class="marca-nome" tabindex="-1">Trilha Mat</h1>
+            <h1 id="titulo-login" class="marca-nome" tabindex="-1">Trilha <span>Mat</span></h1>
             <p class="marca-slogan">Matemática no seu ritmo, uma missão por vez.</p>
+            <svg class="mascote mascote-login" viewBox="0 0 140 140" aria-hidden="true" focusable="false">
+              <use href="#m-gato"/><use href="#olhos-gato"/><use href="#p-livro"/>
+            </svg>
+            <p class="marca-publico">Seu app de Matemática do 6º ao 9º ano!</p>
           </div>
 
           <form class="formulario" id="form-login" novalidate>
@@ -138,7 +261,9 @@
               <label for="login-senha">Senha</label>
               <input id="login-senha" name="senha" type="password" autocomplete="off">
             </div>
-            <button type="submit" class="botao botao-bloco">Entrar</button>
+            <button type="submit" class="botao botao-bloco">
+              Entrar <svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg>
+            </button>
           </form>
 
           <p class="texto-ajuda">Esqueceu a senha? Fale com a secretaria da escola.</p>
@@ -158,36 +283,39 @@
   <section class="tela tela-aluno" id="tela-diagnostico" data-tela="diagnostico" aria-labelledby="titulo-diagnostico" hidden>
     <div class="aparelho">
       <div class="aparelho-tela">
-        <svg class="deco deco-inf-dir deco-hexagonos" aria-hidden="true" focusable="false"><use href="#deco-hex"/></svg>
+        <svg class="deco deco-mat" viewBox="0 0 390 844" aria-hidden="true" focusable="false"><use href="#deco-mat"/></svg>
         <div class="conteudo-aluno">
           <header class="topo-questao">
             <div class="topo-questao-linha">
-              <h1 id="titulo-diagnostico" class="titulo-pequeno" tabindex="-1">Diagnóstico inicial</h1>
-              <span class="contador">4 de 15</span>
+              <h1 id="titulo-diagnostico" class="titulo-pequeno topo-questao-titulo" tabindex="-1">Diagnóstico inicial</h1>
+              <span class="contador">4 / 15</span>
             </div>
             <div class="progresso" role="progressbar" aria-label="Progresso do diagnóstico" aria-valuemin="0" aria-valuemax="15" aria-valuenow="4" aria-valuetext="4 de 15 questões">
               <span class="progresso-barra" style="width: 26.7%"></span>
             </div>
           </header>
 
-          <p class="nota-calma">
-            <svg class="icone" aria-hidden="true"><use href="#i-relogio"/></svg>
-            <span>Sem cronômetro. Responda com calma: o resultado não vale nota, serve para montar a sua trilha.</span>
-          </p>
+          <div class="balao-mascote">
+            <svg class="mascote" viewBox="0 0 140 140" aria-hidden="true" focusable="false"><use href="#m-pinguim"/></svg>
+            <p class="balao balao-esquerda">Sem cronômetro! Responda com calma: isso não vale nota, serve para montar a sua trilha.</p>
+          </div>
 
-          <form id="form-diagnostico" class="cartao cartao-questao">
-            <fieldset class="grupo-opcoes">
-              <legend class="enunciado">Que fração da barra está pintada?</legend>
+          <form id="form-diagnostico" class="form-questao">
+            <div class="cartao cartao-questao">
+              <h2 class="enunciado" id="enunciado-diagnostico">Que fração da barra está pintada?</h2>
               <div class="barra-fracao" data-partes="8" data-pintadas="3" role="img" aria-label="Barra dividida em 8 partes iguais, com 3 partes pintadas"></div>
+            </div>
 
+            <fieldset class="grupo-opcoes" aria-labelledby="enunciado-diagnostico">
               <div class="opcoes">
-                <label class="opcao"><input type="radio" name="diag" value="3/8"><span class="opcao-marca" aria-hidden="true"></span><span class="opcao-texto">3/8</span></label>
-                <label class="opcao"><input type="radio" name="diag" value="3/5"><span class="opcao-marca" aria-hidden="true"></span><span class="opcao-texto">3/5</span></label>
-                <label class="opcao"><input type="radio" name="diag" value="5/8"><span class="opcao-marca" aria-hidden="true"></span><span class="opcao-texto">5/8</span></label>
-                <label class="opcao"><input type="radio" name="diag" value="8/3"><span class="opcao-marca" aria-hidden="true"></span><span class="opcao-texto">8/3</span></label>
-                <label class="opcao"><input type="radio" name="diag" value="nao-sei"><span class="opcao-marca" aria-hidden="true"></span><span class="opcao-texto">Ainda não sei</span></label>
+                <label class="opcao"><input type="radio" name="diag" value="3/8"><span class="opcao-letra" aria-hidden="true">A)</span><span class="opcao-texto">3/8</span></label>
+                <label class="opcao"><input type="radio" name="diag" value="3/5"><span class="opcao-letra" aria-hidden="true">B)</span><span class="opcao-texto">3/5</span></label>
+                <label class="opcao"><input type="radio" name="diag" value="5/8"><span class="opcao-letra" aria-hidden="true">C)</span><span class="opcao-texto">5/8</span></label>
+                <label class="opcao"><input type="radio" name="diag" value="8/3"><span class="opcao-letra" aria-hidden="true">D)</span><span class="opcao-texto">8/3</span></label>
+                <label class="opcao"><input type="radio" name="diag" value="nao-sei"><span class="opcao-letra" aria-hidden="true">E)</span><span class="opcao-texto">Ainda não sei</span></label>
               </div>
             </fieldset>
+
             <button type="submit" class="botao botao-bloco">
               Próxima <svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg>
             </button>
@@ -204,25 +332,37 @@
   <section class="tela tela-aluno" id="tela-inicio" data-tela="inicio" aria-labelledby="titulo-inicio" hidden>
     <div class="aparelho">
       <div class="aparelho-tela">
-        <svg class="deco deco-sup-dir" aria-hidden="true" focusable="false"><use href="#deco-constelacao"/></svg>
+        <svg class="deco deco-mat" viewBox="0 0 390 844" aria-hidden="true" focusable="false"><use href="#deco-mat"/></svg>
         <div class="conteudo-aluno">
-          <header class="saudacao">
-            <p class="sobretitulo">7º ano A · Nível 3</p>
-            <h1 id="titulo-inicio" class="titulo-grande" tabindex="-1">Oi, Davi!</h1>
-            <ul class="etiquetas" aria-label="Seu desempenho">
-              <li class="etiqueta">
-                <svg class="icone" aria-hidden="true"><use href="#i-fogo"/></svg>
-                <span>4 dias</span><span class="visualmente-oculto"> de sequência</span>
-              </li>
-              <li class="etiqueta">
-                <svg class="icone" aria-hidden="true"><use href="#i-estrela"/></svg>
-                <span>320 pts</span>
-              </li>
-            </ul>
+          <header class="cabecalho-app">
+            <span class="avatar-app" aria-hidden="true"><svg class="icone icone-cheio"><use href="#i-pata"/></svg></span>
+            <div class="cabecalho-app-texto">
+              <h1 id="titulo-inicio" class="titulo-medio" tabindex="-1">Oi, Davi!</h1>
+              <p class="sobretitulo">7º ano A · Nível 3</p>
+            </div>
+            <button type="button" class="botao-icone botao-sino" id="botao-lembretes" aria-label="Lembretes: 1 novo">
+              <svg class="icone" aria-hidden="true"><use href="#i-sino"/></svg>
+              <span class="ponto-novo" aria-hidden="true"></span>
+            </button>
           </header>
 
+          <ul class="etiquetas" aria-label="Seu desempenho">
+            <li class="etiqueta">
+              <svg class="icone" aria-hidden="true"><use href="#i-fogo"/></svg>
+              <span>4 dias</span><span class="visualmente-oculto"> de sequência</span>
+            </li>
+            <li class="etiqueta">
+              <svg class="icone" aria-hidden="true"><use href="#i-estrela"/></svg>
+              <span>320 pts</span>
+            </li>
+          </ul>
+
+          <div class="balao-mascote balao-mascote-direita">
+            <p class="balao balao-direita">A matemática fica mais fácil com prática! Bora para a missão de hoje?</p>
+            <svg class="mascote" viewBox="0 0 140 140" aria-hidden="true" focusable="false"><use href="#m-gato"/><use href="#olhos-gato"/></svg>
+          </div>
+
           <article class="cartao cartao-missao" aria-labelledby="titulo-missao">
-            <svg class="deco deco-cartao" aria-hidden="true" focusable="false"><use href="#deco-hex"/></svg>
             <p class="rotulo-missao">
               <svg class="icone" aria-hidden="true"><use href="#i-alvo"/></svg>
               MISSÃO DO DIA
@@ -234,7 +374,17 @@
             </a>
           </article>
 
-          <article class="cartao cartao-offline">
+          <section class="acesso" aria-labelledby="titulo-acesso">
+            <h2 id="titulo-acesso" class="titulo-secao">Acesso rápido</h2>
+            <ul class="acesso-rapido">
+              <li><button type="button" class="atalho ir-trilha"><span class="atalho-icone" aria-hidden="true"><svg class="icone"><use href="#i-mapa"/></svg></span>Sua trilha</button></li>
+              <li><a href="#feedback" class="atalho"><span class="atalho-icone" aria-hidden="true"><svg class="icone"><use href="#i-revisar"/></svg></span>Revisar erros</a></li>
+              <li><a href="#concluida" class="atalho"><span class="atalho-icone" aria-hidden="true"><svg class="icone"><use href="#i-trofeu"/></svg></span>Medalhas</a></li>
+              <li><button type="button" class="atalho" id="ir-offline"><span class="atalho-icone" aria-hidden="true"><svg class="icone"><use href="#i-offline"/></svg></span>Sem internet</button></li>
+            </ul>
+          </section>
+
+          <article class="cartao cartao-offline" id="cartao-offline">
             <span class="icone-redondo" aria-hidden="true"><svg class="icone"><use href="#i-offline"/></svg></span>
             <div class="cartao-offline-texto">
               <h2 class="titulo-cartao">3 missões disponíveis offline</h2>
@@ -297,11 +447,11 @@
           <a href="#inicio" class="menu-inferior-item" aria-current="page">
             <svg class="icone" aria-hidden="true"><use href="#i-casa"/></svg><span>Início</span>
           </a>
-          <button type="button" class="menu-inferior-item" id="ir-trilha">
+          <button type="button" class="menu-inferior-item ir-trilha">
             <svg class="icone" aria-hidden="true"><use href="#i-mapa"/></svg><span>Trilha</span>
           </button>
           <a href="#concluida" class="menu-inferior-item">
-            <svg class="icone" aria-hidden="true"><use href="#i-medalha"/></svg><span>Medalhas</span>
+            <svg class="icone" aria-hidden="true"><use href="#i-trofeu"/></svg><span>Medalhas</span>
           </a>
           <a href="#login" class="menu-inferior-item">
             <svg class="icone" aria-hidden="true"><use href="#i-sair"/></svg><span>Sair</span>
@@ -317,39 +467,52 @@
   <section class="tela tela-aluno" id="tela-questao" data-tela="questao" aria-labelledby="titulo-questao" hidden>
     <div class="aparelho">
       <div class="aparelho-tela">
+        <svg class="deco deco-mat" viewBox="0 0 390 844" aria-hidden="true" focusable="false"><use href="#deco-mat"/></svg>
         <div class="conteudo-aluno">
           <header class="topo-questao">
             <div class="topo-questao-linha">
-              <a href="#inicio" class="botao-icone" aria-label="Fechar a missão e voltar ao início">
-                <svg class="icone" aria-hidden="true"><use href="#i-fechar"/></svg>
+              <a href="#inicio" class="botao-icone" aria-label="Sair da missão e voltar ao início">
+                <svg class="icone" aria-hidden="true"><use href="#i-voltar"/></svg>
               </a>
-              <p class="titulo-pequeno topo-questao-titulo">Frações equivalentes · 3 de 6</p>
+              <p class="titulo-pequeno topo-questao-titulo">Frações equivalentes</p>
+              <span class="contador">3 / 6</span>
             </div>
             <div class="progresso" role="progressbar" aria-label="Progresso da missão" aria-valuemin="0" aria-valuemax="6" aria-valuenow="3" aria-valuetext="Questão 3 de 6">
               <span class="progresso-barra" style="width: 50%"></span>
             </div>
           </header>
 
-          <div class="cartao cartao-questao">
-            <h1 id="titulo-questao" class="enunciado" tabindex="-1">Qual fração é equivalente a 2/4?</h1>
-            <div class="barra-fracao" data-partes="4" data-pintadas="2" role="img" aria-label="Barra dividida em 4 partes iguais, com 2 partes pintadas"></div>
+          <div class="balao-mascote">
+            <svg class="mascote" viewBox="0 0 140 140" aria-hidden="true" focusable="false"><use href="#m-pinguim"/></svg>
+            <p class="balao balao-esquerda">Você consegue! Se travar, peça uma dica.</p>
+          </div>
 
-            <div class="opcoes opcoes-grade" role="group" aria-label="Alternativas">
-              <button type="button" class="opcao opcao-botao" data-resposta="certa">1/2</button>
-              <button type="button" class="opcao opcao-botao" data-resposta="errada">2/8</button>
-              <button type="button" class="opcao opcao-botao" data-resposta="errada">4/2</button>
-              <button type="button" class="opcao opcao-botao" data-resposta="errada">3/4</button>
+          <form id="form-questao" class="form-questao" novalidate>
+            <div class="cartao cartao-questao">
+              <h1 id="titulo-questao" class="enunciado" tabindex="-1">Qual fração é equivalente a 2/4?</h1>
+              <div class="barra-fracao" data-partes="4" data-pintadas="2" role="img" aria-label="Barra dividida em 4 partes iguais, com 2 partes pintadas"></div>
             </div>
-          </div>
 
-          <button type="button" class="botao botao-secundario botao-bloco" id="botao-dica" aria-expanded="false" aria-controls="caixa-dica">
-            <svg class="icone" aria-hidden="true"><use href="#i-lampada"/></svg>
-            <span class="botao-dica-texto">Pedir uma dica</span>
-          </button>
-          <div class="caixa caixa-dica" id="caixa-dica" hidden>
-            <svg class="icone" aria-hidden="true"><use href="#i-lampada"/></svg>
-            <p>Dica 1 de 2: imagine a mesma barra dividida em 2 partes iguais. Quantas dessas partes ocupam o mesmo espaço pintado?</p>
-          </div>
+            <fieldset class="grupo-opcoes" aria-labelledby="titulo-questao">
+              <div class="opcoes">
+                <label class="opcao"><input type="radio" name="questao" value="1/2" data-resposta="certa"><span class="opcao-letra" aria-hidden="true">A)</span><span class="opcao-texto">1/2</span></label>
+                <label class="opcao"><input type="radio" name="questao" value="2/8" data-resposta="errada"><span class="opcao-letra" aria-hidden="true">B)</span><span class="opcao-texto">2/8</span></label>
+                <label class="opcao"><input type="radio" name="questao" value="4/2" data-resposta="errada"><span class="opcao-letra" aria-hidden="true">C)</span><span class="opcao-texto">4/2</span></label>
+                <label class="opcao"><input type="radio" name="questao" value="3/4" data-resposta="errada"><span class="opcao-letra" aria-hidden="true">D)</span><span class="opcao-texto">3/4</span></label>
+              </div>
+            </fieldset>
+
+            <button type="button" class="botao botao-secundario botao-bloco" id="botao-dica" aria-expanded="false" aria-controls="caixa-dica">
+              <svg class="icone" aria-hidden="true"><use href="#i-lampada"/></svg>
+              <span class="botao-dica-texto">Pedir uma dica</span>
+            </button>
+            <div class="caixa caixa-dica" id="caixa-dica" hidden>
+              <svg class="icone" aria-hidden="true"><use href="#i-lampada"/></svg>
+              <p>Dica 1 de 2: imagine a mesma barra dividida em 2 partes iguais. Quantas dessas partes ocupam o mesmo espaço pintado?</p>
+            </div>
+
+            <button type="submit" class="botao botao-bloco">Confirmar</button>
+          </form>
         </div>
         <p class="rodape-prototipo">Protótipo acadêmico · dados fictícios</p>
       </div>
@@ -362,16 +525,12 @@
   <section class="tela tela-aluno" id="tela-feedback" data-tela="feedback" aria-labelledby="titulo-feedback" hidden>
     <div class="aparelho">
       <div class="aparelho-tela">
-        <svg class="deco deco-sup-dir deco-hexagonos" aria-hidden="true" focusable="false"><use href="#deco-hex"/></svg>
+        <svg class="deco deco-mat" viewBox="0 0 390 844" aria-hidden="true" focusable="false"><use href="#deco-mat"/></svg>
         <div class="conteudo-aluno">
-          <div class="aviso-acolhedor">
-            <span class="icone-redondo icone-redondo-grande" aria-hidden="true">
-              <svg class="icone"><use href="#i-lampada"/></svg>
-            </span>
-            <div>
-              <h1 id="titulo-feedback" class="titulo-medio" tabindex="-1">Ainda não foi dessa vez</h1>
-              <p class="texto-secundario">Errar faz parte. Vamos entender juntos?</p>
-            </div>
+          <div class="acolhida">
+            <svg class="mascote mascote-grande" viewBox="0 0 140 140" aria-hidden="true" focusable="false"><use href="#m-urso"/></svg>
+            <h1 id="titulo-feedback" class="titulo-grande titulo-rosa" tabindex="-1">Ainda não foi dessa vez</h1>
+            <p class="texto-secundario">Errar faz parte de aprender. Vamos entender juntos?</p>
           </div>
 
           <div class="cartao">
@@ -390,6 +549,7 @@
           </div>
 
           <div class="caixa caixa-regra">
+            <svg class="icone" aria-hidden="true"><use href="#i-lampada"/></svg>
             <p><strong>Regra para lembrar:</strong> divida o numerador e o denominador pelo mesmo número. 2 ÷ 2 = 1 e 4 ÷ 2 = 2, então 2/4 = 1/2.</p>
           </div>
 
@@ -397,7 +557,9 @@
             <svg class="icone" aria-hidden="true"><use href="#i-play"/></svg>
             Ver vídeo de 1 minuto (com legenda)
           </button>
-          <a href="#questao" class="botao botao-bloco">Fazer exercício de reforço</a>
+          <a href="#questao" class="botao botao-bloco">
+            Fazer exercício de reforço <svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg>
+          </a>
         </div>
         <p class="rodape-prototipo">Protótipo acadêmico · dados fictícios</p>
       </div>
@@ -410,34 +572,33 @@
   <section class="tela tela-aluno" id="tela-concluida" data-tela="concluida" aria-labelledby="titulo-concluida" hidden>
     <div class="aparelho">
       <div class="aparelho-tela">
-        <svg class="deco deco-sup-esq" aria-hidden="true" focusable="false"><use href="#deco-constelacao"/></svg>
-        <svg class="deco deco-sup-dir deco-hexagonos" aria-hidden="true" focusable="false"><use href="#deco-hex"/></svg>
+        <svg class="deco deco-mat" viewBox="0 0 390 844" aria-hidden="true" focusable="false"><use href="#deco-mat"/></svg>
         <div class="conteudo-aluno conteudo-centralizado">
-          <svg class="medalha" viewBox="0 0 120 140" aria-hidden="true" focusable="false">
-            <path class="medalha-fita" d="M38 8h18l10 34H48zM82 8H64L54 42h18z"/>
-            <circle class="medalha-aro" cx="60" cy="86" r="44"/>
-            <circle class="medalha-miolo" cx="60" cy="86" r="34"/>
-            <path class="medalha-estrela" d="M60 64l6.5 13.4 14.7 2-10.7 10.2 2.6 14.6L60 97.2l-13.1 7 2.6-14.6-10.7-10.2 14.7-2z"/>
-          </svg>
-          <h1 id="titulo-concluida" class="titulo-grande" tabindex="-1">Missão concluída!</h1>
-          <p class="texto-secundario texto-destaque">Você acertou 5 de 6 questões.</p>
+          <div class="comemoracao">
+            <svg class="estrelas" viewBox="0 0 220 150" aria-hidden="true" focusable="false">
+              <use href="#i-estrela" x="6" y="18" width="22" height="22"/><use href="#i-estrela" x="34" y="72" width="16" height="16"/>
+              <use href="#i-estrela" x="186" y="10" width="24" height="24"/><use href="#i-estrela" x="172" y="80" width="16" height="16"/>
+              <use href="#i-estrela" x="16" y="118" width="14" height="14"/><use href="#i-estrela" x="196" y="120" width="14" height="14"/>
+            </svg>
+            <svg class="mascote mascote-grande" viewBox="0 0 140 140" aria-hidden="true" focusable="false">
+              <use href="#m-gato"/><use href="#olhos-gato-felizes"/><use href="#p-trofeu"/>
+            </svg>
+          </div>
+          <h1 id="titulo-concluida" class="titulo-grande titulo-rosa" tabindex="-1">Missão concluída!</h1>
+          <p class="texto-destaque">Você acertou 5 de 6 questões.</p>
 
-          <div class="mini-cartoes">
-            <div class="mini-cartao">
-              <svg class="icone" aria-hidden="true"><use href="#i-estrela"/></svg>
-              <strong>+60 pontos</strong>
+          <div class="cartao cartao-premios">
+            <div class="mini-cartoes">
+              <p class="mini-cartao"><svg class="icone icone-ouro" aria-hidden="true"><use href="#i-estrela"/></svg><strong>+60 pontos</strong></p>
+              <p class="mini-cartao"><svg class="icone" aria-hidden="true"><use href="#i-fogo"/></svg><strong>5 dias seguidos</strong></p>
             </div>
-            <div class="mini-cartao">
-              <svg class="icone" aria-hidden="true"><use href="#i-fogo"/></svg>
-              <strong>5 dias seguidos</strong>
-            </div>
+            <p class="nova-medalha">
+              <span class="icone-redondo icone-redondo-ouro" aria-hidden="true"><svg class="icone"><use href="#i-medalha"/></svg></span>
+              <span>Nova medalha: <strong>Mestre das Frações I</strong></span>
+            </p>
           </div>
 
           <div class="cartao cartao-conquista">
-            <p class="nova-medalha">
-              <svg class="icone" aria-hidden="true"><use href="#i-medalha"/></svg>
-              <span>Nova medalha: <strong>Mestre das Frações I</strong></span>
-            </p>
             <p class="dominio-texto">Domínio em Frações: 45% → 62%</p>
             <div class="progresso progresso-dominio" role="progressbar" aria-label="Domínio em Frações" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" aria-valuetext="Subiu de 45% para 62%">
               <span class="progresso-barra progresso-anterior" style="width: 45%"></span>
@@ -446,7 +607,40 @@
             <p class="texto-secundario texto-pequeno">Faltam 38 pontos de domínio para concluir a habilidade.</p>
           </div>
 
-          <a href="#inicio" class="botao botao-bloco">Voltar ao início</a>
+          <section class="medalhas" aria-labelledby="titulo-medalhas">
+            <h2 id="titulo-medalhas" class="titulo-secao">Suas medalhas</h2>
+            <ul class="grade-medalhas">
+              <li class="medalha-item">
+                <span class="medalha-icone" aria-hidden="true"><svg class="icone"><use href="#i-estrela"/></svg></span>Primeiro acerto
+              </li>
+              <li class="medalha-item">
+                <span class="medalha-icone" aria-hidden="true"><svg class="icone"><use href="#i-fogo"/></svg></span>5 dias seguidos
+              </li>
+              <li class="medalha-item medalha-nova">
+                <span class="medalha-icone" aria-hidden="true"><svg class="icone"><use href="#i-medalha"/></svg></span>Mestre das Frações I
+                <span class="selo-novo">nova</span>
+              </li>
+              <li class="medalha-item medalha-bloqueada">
+                <span class="medalha-icone" aria-hidden="true"><svg class="icone"><use href="#i-livro"/></svg></span>Explorador dos decimais
+                <span class="visualmente-oculto">(ainda bloqueada)</span>
+                <svg class="icone medalha-cadeado" aria-hidden="true"><use href="#i-cadeado"/></svg>
+              </li>
+              <li class="medalha-item medalha-bloqueada">
+                <span class="medalha-icone" aria-hidden="true"><svg class="icone"><use href="#i-alvo"/></svg></span>Mestre da porcentagem
+                <span class="visualmente-oculto">(ainda bloqueada)</span>
+                <svg class="icone medalha-cadeado" aria-hidden="true"><use href="#i-cadeado"/></svg>
+              </li>
+              <li class="medalha-item medalha-bloqueada">
+                <span class="medalha-icone" aria-hidden="true"><svg class="icone"><use href="#i-offline"/></svg></span>Missão sem internet
+                <span class="visualmente-oculto">(ainda bloqueada)</span>
+                <svg class="icone medalha-cadeado" aria-hidden="true"><use href="#i-cadeado"/></svg>
+              </li>
+            </ul>
+          </section>
+
+          <a href="#inicio" class="botao botao-bloco">
+            Voltar ao início <svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg>
+          </a>
         </div>
         <p class="rodape-prototipo">Protótipo acadêmico · dados fictícios</p>
       </div>
@@ -460,11 +654,8 @@
     <div class="layout-web">
       <aside class="menu-lateral">
         <a href="#painel" class="menu-marca" aria-label="Trilha Mat, ir para o painel">
-          <svg class="logo logo-pequeno" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-            <path class="logo-trilha" d="M8 54c10 0 10-14 20-14s8-16 18-16"/><circle class="logo-ponto" cx="8" cy="54" r="3.5"/>
-            <circle class="logo-alvo" cx="49" cy="17" r="11"/><path class="logo-check" d="M43.5 17.5l4 4 7-8"/>
-          </svg>
-          <span>Trilha Mat</span>
+          <span class="avatar-app avatar-app-pequeno" aria-hidden="true"><svg class="icone icone-cheio"><use href="#i-pata"/></svg></span>
+          <span>Trilha <b>Mat</b></span>
         </a>
         <nav aria-label="Menu do professor">
           <ul class="menu-lateral-lista">
@@ -477,23 +668,34 @@
       </aside>
 
       <div class="conteudo-web">
-        <svg class="deco deco-sup-dir deco-web" aria-hidden="true" focusable="false"><use href="#deco-constelacao"/></svg>
+        <svg class="deco deco-mat deco-web" viewBox="0 0 390 844" aria-hidden="true" focusable="false"><use href="#deco-mat"/></svg>
         <header class="cabecalho-web">
           <div>
             <h1 id="titulo-painel" class="titulo-grande" tabindex="-1">Olá, Prof. Ricardo</h1>
             <p class="texto-secundario">Matemática · 7º e 8º anos · 4 turmas · dados de exemplo</p>
           </div>
-          <a href="#atribuir" class="botao"><span aria-hidden="true">+</span> Atribuir trilha</a>
+          <a href="#atribuir" class="botao"><svg class="icone" aria-hidden="true"><use href="#i-mais"/></svg> Atribuir trilha</a>
         </header>
+
+        <div class="boas-vindas">
+          <p class="balao balao-direita balao-grande"><strong>Esta semana, 25 alunos precisam de ajuda.</strong> Veja os alertas no fim da página e abra os erros de cada um para planejar a intervenção.</p>
+          <svg class="mascote mascote-grande" viewBox="0 0 140 140" aria-hidden="true" focusable="false"><use href="#m-capivara"/></svg>
+        </div>
 
         <ul class="cartoes-numeros" aria-label="Resumo da semana">
           <li class="cartao cartao-numero">
             <span class="cartao-numero-rotulo"><svg class="icone" aria-hidden="true"><use href="#i-check-circulo"/></svg>Missões concluídas nesta semana</span>
             <strong class="cartao-numero-valor">184</strong>
           </li>
-          <li class="cartao cartao-numero">
+          <li class="cartao cartao-numero cartao-numero-anel">
             <span class="cartao-numero-rotulo"><svg class="icone" aria-hidden="true"><use href="#i-alvo"/></svg>Domínio médio das turmas</span>
-            <strong class="cartao-numero-valor">64</strong>
+            <span class="anel-caixa">
+              <svg class="anel" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                <circle class="anel-fundo" cx="50" cy="50" r="40"/>
+                <circle class="anel-valor" cx="50" cy="50" r="40" stroke-dasharray="160.8 251.3"/>
+              </svg>
+              <strong class="cartao-numero-valor">64<span class="visualmente-oculto"> de 100</span></strong>
+            </span>
           </li>
           <li class="cartao cartao-numero cartao-numero-destaque">
             <span class="cartao-numero-rotulo"><svg class="icone" aria-hidden="true"><use href="#i-alerta"/></svg>Alunos com alerta</span>
@@ -564,11 +766,8 @@
     <div class="layout-web">
       <aside class="menu-lateral">
         <a href="#painel" class="menu-marca" aria-label="Trilha Mat, ir para o painel">
-          <svg class="logo logo-pequeno" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-            <path class="logo-trilha" d="M8 54c10 0 10-14 20-14s8-16 18-16"/><circle class="logo-ponto" cx="8" cy="54" r="3.5"/>
-            <circle class="logo-alvo" cx="49" cy="17" r="11"/><path class="logo-check" d="M43.5 17.5l4 4 7-8"/>
-          </svg>
-          <span>Trilha Mat</span>
+          <span class="avatar-app avatar-app-pequeno" aria-hidden="true"><svg class="icone icone-cheio"><use href="#i-pata"/></svg></span>
+          <span>Trilha <b>Mat</b></span>
         </a>
         <nav aria-label="Menu do professor">
           <ul class="menu-lateral-lista">
@@ -581,13 +780,18 @@
       </aside>
 
       <div class="conteudo-web">
-        <svg class="deco deco-sup-dir deco-web deco-hexagonos" aria-hidden="true" focusable="false"><use href="#deco-hex"/></svg>
+        <svg class="deco deco-mat deco-web" viewBox="0 0 390 844" aria-hidden="true" focusable="false"><use href="#deco-mat"/></svg>
         <header class="cabecalho-web">
           <div>
             <h1 id="titulo-atribuir" class="titulo-grande" tabindex="-1">Atribuir trilha</h1>
             <p class="texto-secundario">Escolha a turma, o prazo e as habilidades da missão.</p>
           </div>
         </header>
+
+        <div class="boas-vindas boas-vindas-compacta">
+          <p class="balao balao-direita"><strong>Dica:</strong> missões curtas, de 6 a 8 questões, são mais concluídas pelos alunos.</p>
+          <svg class="mascote" viewBox="0 0 140 140" aria-hidden="true" focusable="false"><use href="#m-capivara"/></svg>
+        </div>
 
         <form class="cartao bloco-web formulario formulario-web" id="form-atribuir">
           <div class="grade-campos">
@@ -626,7 +830,7 @@
 
           <div class="acoes-formulario">
             <a href="#painel" class="botao botao-secundario">Cancelar</a>
-            <button type="submit" class="botao">Atribuir à turma</button>
+            <button type="submit" class="botao">Atribuir à turma <svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg></button>
           </div>
         </form>
 
@@ -642,11 +846,8 @@
     <div class="layout-web">
       <aside class="menu-lateral">
         <a href="#painel" class="menu-marca" aria-label="Trilha Mat, ir para o painel">
-          <svg class="logo logo-pequeno" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-            <path class="logo-trilha" d="M8 54c10 0 10-14 20-14s8-16 18-16"/><circle class="logo-ponto" cx="8" cy="54" r="3.5"/>
-            <circle class="logo-alvo" cx="49" cy="17" r="11"/><path class="logo-check" d="M43.5 17.5l4 4 7-8"/>
-          </svg>
-          <span>Trilha Mat</span>
+          <span class="avatar-app avatar-app-pequeno" aria-hidden="true"><svg class="icone icone-cheio"><use href="#i-pata"/></svg></span>
+          <span>Trilha <b>Mat</b></span>
         </a>
         <nav aria-label="Menu da coordenação">
           <ul class="menu-lateral-lista">
@@ -659,7 +860,7 @@
       </aside>
 
       <div class="conteudo-web">
-        <svg class="deco deco-sup-dir deco-web" aria-hidden="true" focusable="false"><use href="#deco-constelacao"/></svg>
+        <svg class="deco deco-mat deco-web" viewBox="0 0 390 844" aria-hidden="true" focusable="false"><use href="#deco-mat"/></svg>
         <header class="cabecalho-web">
           <div>
             <h1 id="titulo-relatorio" class="titulo-grande" tabindex="-1">Relatório da coordenação</h1>
@@ -720,7 +921,7 @@
         </section>
 
         <div class="caixa caixa-atencao">
-          <svg class="icone" aria-hidden="true"><use href="#i-alerta"/></svg>
+          <svg class="mascote mascote-mini" viewBox="0 0 140 140" aria-hidden="true" focusable="false"><use href="#m-capivara"/></svg>
           <p><strong>Ponto de atenção:</strong> o 9º ano tem o menor domínio médio e o maior número de alertas, concentrados em equações do 1º grau. <strong>Sugestão do sistema:</strong> atribuir uma trilha de reforço antes do simulado.</p>
         </div>
 
